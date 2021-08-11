@@ -1,0 +1,3 @@
+* Welcome to the fdf wiki!
+
+A 3D isometric representation of a landscape.
