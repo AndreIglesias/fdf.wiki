@@ -42,7 +42,7 @@ A 3D isometric representation of a landscape.
 - Find attached a binary called fdf as well as the example 42.fdf inside fdf.zip).
 
 *  Theory to review before code
-**  [[https://github.com/AndreIglesias/fdf/wiki/Algorithm-of-bresenham][Algorithm of Bresenham]]
+***   [[https://github.com/AndreIglesias/fdf/wiki/Algorithm-of-bresenham][Algorithm of Bresenham]]
 
-*. Project process
-**  [[https://github.com/AndreIglesias/fdf/wiki/Project][4 steps]]
+* Project process
+***   [[https://github.com/AndreIglesias/fdf/wiki/Project][4 steps]]
