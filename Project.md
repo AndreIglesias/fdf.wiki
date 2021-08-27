@@ -1,6 +1,34 @@
 * # 1st Step: Read map and allocate values in a structure
 
 * # 2nd Step: Know algorithm to draw a line: Algorithm of bresenham
+[If you want to check the theory of this algorithm, click here](https://www.geeksforgeeks.org/bresenhams-line-generation-algorithm/)
+[Algorithm in C language](https://www.thecrazyprogrammer.com/2017/01/bresenhams-line-drawing-algorithm-c-c.html)
+```
+void    bresenham_alg_plot(t_pixel *origin, t_pixel *dest, t_fdf *fdf)
+{
+    float   diff_x;
+    float   diff_y;
+    int     max;
+    int     z1;
+    int     z2;
+
+    z1 = fdf->map[(int)origin->y][(int)origin->x].z;
+    z2 = fdf->map[(int)dest->y][(int)dest->x].z;
+    convert_isometric(origin, z1, fdf);
+	  convert_isometric(dest, z2, fdf);
+    diff_x = dest->x - origin->x;
+    diff_y = dest->y - origin->y;
+    max = max_calculator(module(diff_x), module(diff_y));
+    diff_x /= max;
+    diff_y /= max;
+    while ((int)(origin->x - dest->x) || (int)(origin->y - dest->y))
+    {
+        mlx_pixel_put(fdf->mlx, fdf->win, origin->x, origin->y, fdf->map[(int)origin->y][(int)origin->x].color);
+        origin->x += diff_x;
+        origin->y += diff_y;
+    }
+}
+```
 
 * # 3rd Step: How to make a rotation: Matrices
 In order to create the isometric image, we will need some more concepts about Rotation matrix
