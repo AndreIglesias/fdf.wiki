@@ -3,6 +3,7 @@
 A 3D isometric representation of a landscape.
 
 * TODOS
+
 ** TODO [#A] find out [60%]
 - [X] what is *bresenham line*?
   * *Algorithm* that draw a line
@@ -35,7 +36,7 @@ A 3D isometric representation of a landscape.
   - [X] circular memory
   - [X] computer system
 
-* REQUIREMENTS
+* Requirements
 - Your fdf have to show the map using isometric projection.
 - You must be able to quit the program by pressing ’esc’.
 - The use of images from minilibX is not required to validate the project, even we strongly encourage you to use them.
