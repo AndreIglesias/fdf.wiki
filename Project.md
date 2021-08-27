@@ -12,11 +12,11 @@ Using this concept about the length of each part of the triangle, we can conclud
 
 ![second](https://wikimedia.org/api/rest_v1/media/math/render/svg/76cd56d49699c53e95cee42a40b340e0a167e078)
 
-`
+```
 0m = 60;
 x1 = x0*cos(0m) - y0*sin(0m);
 y1 = x0*cos(0m) + y0*sin(0m) - z;
-`
+```
 If we want to pass to radians: we need to multiply * pi/180 using the library math:
 `0m*(M_PI/180)`
 
