@@ -38,8 +38,7 @@ A 3D isometric representation of a landscape.
 * REQUIREMENTS
 - Your fdf have to show the map using isometric projection.
 - You must be able to quit the program by pressing ’esc’.
-- The use of images from minilibX is not required to validate the project, even we
-strongly encourage you to use them.
+- The use of images from minilibX is not required to validate the project, even we strongly encourage you to use them.
 - Find attached a binary called fdf as well as the example 42.fdf inside fdf.zip).
 
 *  [[https://github.com/AndreIglesias/fdf/wiki/Project][Project process]]
