@@ -1,10 +1,60 @@
 * # 1st Step: Read map and allocate values in a structure
 
+To test if the structure is properly allocated, we need to test this:
+```
+while (i < fdf->mapy)
+{
+	j = 0;
+	while (j < fdf->mapx)
+	{
+		printf("%3ld", fdf->map[i][j].z);
+		j++;
+	}
+	printf("\n");
+	i++;
+}
+```
+
 * # 2nd Step: Know algorithm to draw a line: Algorithm of bresenham
 ![image](https://media.geeksforgeeks.org/wp-content/uploads/BresenhamLine.png)
 
 **Goal**
 The strategy is to draw pixel per pixel and render or allocate in `data image`(manually or with `mlx_pixel_put` like the next part of code) using `mlx_get_data_addr(fdf->mlx.img, &fdf->img.bpp, &fdf->img.size, &fdf->img.endian);` to the, render
+
+*** First version:
+```
+/*
+** diff_x: distance that x need to advance
+** diff_y: distance that y need to advance
+*/
+void    bresenham_alg_plot(t_pixel *origin, t_pixel *dest, t_fdf *fdf)
+{
+    float   diff_x;
+    float   diff_y;
+    int     max;
+
+/* testing part */
+	origin->x = 10;
+	origin->y = 10;
+	dest->x = 100;
+	dest->y = 100;
+/* end of the test */
+
+    diff_x = dest->x - origin->x; // number of steps of x
+    diff_y = dest->y - origin->y; // number of steps of y
+/* we need to advance pixel per pixel, so we need to calculate the max number and make a division */
+    max = max_calculator(module(diff_x), module(diff_y));
+    diff_x /= max;
+    diff_y /= max;
+/* Now, we need to loop it until Xo = Xf */
+    while ((int)(origin->x - dest->x) || (int)(origin->y - dest->y))
+    {
+        mlx_pixel_put(fdf->mlx, fdf->win, origin->x, origin->y, 0xffffff);
+        origin->x += diff_x;
+        origin->y += diff_y;
+    }
+}
+```
 
 ```
 void    bresenham_alg_plot(t_pixel *origin, t_pixel *dest, t_fdf *fdf)
